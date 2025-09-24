@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>TC108 Form</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <h1>TC108 - Property Identification & Applicant</h1>
+
+    <form method="POST" action="">
+        <fieldset>
+            <legend>1. PROPERTY IDENTIFICATION</legend>
+
+            <label>
+                Borough (Bronx, Brooklyn, Manhattan, Queens or Staten Island):
+                <select name="borough" required>
+                    <option value="">-- Select --</option>
+                    <option value="Bronx">Bronx</option>
+                    <option value="Brooklyn">Brooklyn</option>
+                    <option value="Manhattan">Manhattan</option>
+                    <option value="Queens">Queens</option>
+                    <option value="Staten Island">Staten Island</option>
+                </select>
+            </label>
+            <br><br>
+
+            <label>
+                Block:
+                <input type="text" name="block" required>
+            </label>
+            <br><br>
+
+            <label>
+                Lot:
+                <input type="text" name="lot" required>
+            </label>
+            <br><br>
+
+            <label>
+                Assessment Year:
+                <input type="text" name="assessment_year" value="2025/26" readonly>
+            </label>
+            <br><br>
+
+            <label>
+                Full Address of Property (including ZIP code):
+                <input type="text" name="property_address" required style="width: 400px;">
+            </label>
+        </fieldset>
+
+        <fieldset>
+            <legend>2. APPLICANT</legend>
+
+            <label>
+                Applicant's Name:
+                <input type="text" name="applicant_name" required style="width: 300px;">
+            </label>
+            <br><br>
+
+            <label>
+                Applicant Description:
+            </label>
+            <br>
+            <input type="radio" name="applicant_type" value="Owner" required> Owner<br>
+            <input type="radio" name="applicant_type" value="Tenant"> Tenant paying all taxes<br>
+            <input type="radio" name="applicant_type" value="Other"> Other:
+            <input type="text" name="applicant_other" placeholder="Specify if Other" style="width: 200px;">
+            <br><br>
+
+            <input type="checkbox" name="condo_board_agent" value="1"> Condo board of managers designated as agent for
+            condo unit owner to contest assessment
+            <br>
+            Source of Board’s authority (check one if condo board is selected):
+            <br>
+            <input type="radio" name="board_authority" value="By-laws"> By-laws<br>
+            <input type="radio" name="board_authority" value="Individual authorization"> Individual authorization<br>
+            <input type="radio" name="board_authority" value="Power-of-Attorney"> Power-of-Attorney
+        </fieldset>
+
+        <fieldset>
+            <legend>3. CONTACT INFORMATION</legend>
+
+            <label>
+                Name of Individual or Firm to be Contacted:
+                <input type="text" name="contact_name" required style="width: 300px;">
+            </label>
+            <br><br>
+
+            <label>
+                Group #, if any:
+                <input type="text" name="contact_group" style="width: 100px;">
+            </label>
+            <br><br>
+
+            <label>
+                Phone No.:
+                <input type="text" name="contact_phone" placeholder="123-456-7890" style="width: 150px;">
+            </label>
+            <br><br>
+
+            <label>
+                Mailing Address:
+                <input type="text" name="contact_address" style="width: 400px;">
+            </label>
+            <br><br>
+
+            <label>
+                Email Address:
+                <input type="email" name="contact_email" style="width: 250px;">
+            </label>
+            <br><br>
+
+            <label>
+                Will an appointed Representative handle this application for the Applicant?
+            </label>
+            <br>
+            <input type="radio" name="has_representative" value="No" required> No<br>
+            <input type="radio" name="has_representative" value="Yes"> Yes
+            <br><br>
+
+            <label>If “Yes”, check type of Representative:</label>
+            <br>
+            <input type="checkbox" name="rep_type[]" value="Attorney"> Attorney<br>
+            <input type="checkbox" name="rep_type[]" value="Other"> Other (specify):
+            <input type="text" name="rep_other" placeholder="Specify Other" style="width: 200px;">
+        </fieldset>
+
+        <fieldset>
+            <legend>4. VALUATION CLAIM</legend>
+            <p><strong>IF YOU DO NOT FULLY COMPLETE THIS PART 4, YOUR APPLICATION WILL BE DISMISSED.</strong></p>
+            <p>The Tax Commission cannot change the estimate of market value shown on your Notice of Property Value. See
+                instructions for explanation of market value.</p>
+
+            <label>
+                a) Applicant's estimate of market value (what the property would sell for in the current market): $
+                <input type="text" name="market_value_estimate" style="width: 150px;" required>
+            </label>
+            <br><br>
+
+            <label>
+                b) Multiply line a by 6% (.06): $
+                <input type="text" name="line_b" style="width: 150px;" required>
+            </label>
+            <br><br>
+
+            <label>
+                c) Assessed Value (from Notice of Property Value): $
+                <input type="text" name="assessed_value" style="width: 150px;" required>
+            </label>
+            <br><br>
+
+            <p><strong>Note:</strong> If line c is less than line b, DO NOT FILE TC108.</p>
+            <p>You have the right to allege an assessment ratio lower than the 6% ratio used in setting the assessment
+                and seek a lower assessment in a proceeding for judicial review. See TC600 available at: <a
+                    href="https://www.nyc.gov/html/taxcomm" target="_blank">www.nyc.gov/html/taxcomm</a>.</p>
+        </fieldset>
+
+        <fieldset>
+            <legend>5. HEARING REQUEST</legend>
+            <p><strong>Check one box only:</strong></p>
+
+            <input type="radio" name="hearing_type" value="Review on papers" required> Review on papers submitted
+            WITHOUT an in-person hearing<br>
+            <input type="radio" name="hearing_type" value="In-person Manhattan"> In-person hearing in Manhattan<br>
+            <input type="radio" name="hearing_type" value="Telephone"> Telephone hearing<br>
+            <input type="radio" name="hearing_type" value="Video conference"> Video conference using Microsoft
+            Teams<br><br>
+
+            <label>
+                DATE RECEIVED:
+                <input type="date" name="date_received" required>
+            </label>
+        </fieldset>
+
+        <fieldset>
+            <legend>6. PROPERTY DESCRIPTION AS OF JANUARY 5, 2025</legend>
+            <p><strong>Complete every item. Note:</strong> The Tax Commission cannot change the physical description of
+                your property that appears on your Notice of Property Value.</p>
+
+            <label>
+                Number of Kitchens:
+                <input type="number" name="num_kitchens" min="0" required>
+            </label>
+            <br><br>
+
+            <label>
+                Number of Baths:
+                <input type="number" name="num_baths" min="0" required>
+            </label>
+            <br><br>
+
+            <label>
+                Number of Bedrooms:
+                <input type="number" name="num_bedrooms" min="0" required>
+            </label>
+            <br><br>
+
+            <label>
+                Number of Other Rooms:
+                <input type="number" name="num_other_rooms" min="0" required>
+            </label>
+            <br><br>
+
+            <label>
+                Number of Stories (Above Basement):
+                <input type="number" name="num_stories" min="0" required>
+            </label>
+            <br><br>
+
+            <label>
+                Year of Construction (if known):
+                <input type="text" name="year_construction" style="width: 100px;">
+            </label>
+            <br><br>
+
+            <label>
+                Number of Parking Spaces on the Property:<br>
+                Indoor (garage): <input type="number" name="parking_indoor" min="0" style="width: 80px;">
+                Outdoor: <input type="number" name="parking_outdoor" min="0" style="width: 80px;">
+            </label>
+            <br><br>
+
+            <label>
+                Year and Description of Last Physical Alteration or Addition since Applicant Acquired the Property:
+                <input type="text" name="last_alteration" style="width: 400px;">
+            </label>
+            <br><br>
+
+            <label>The property is:</label><br>
+            <input type="radio" name="property_type" value="1-family house" required> 1-family house<br>
+            <input type="radio" name="property_type" value="2-family house"> 2-family house<br>
+            <input type="radio" name="property_type" value="3-family house"> 3-family house<br>
+            <input type="radio" name="property_type" value="Vacant lot"> Vacant lot zoned residential and located
+            outside Manhattan<br>
+            <input type="radio" name="property_type" value="Class One condo"> Class One condominium unit<br>
+            <input type="radio" name="property_type" value="Other"> Other (describe):
+            <input type="text" name="property_other_desc" style="width: 200px;">
+            <br>
+            If OTHER, enter number of residential units: <input type="number" name="other_residential_units" min="0"
+                style="width: 60px;">
+            and number of commercial units: <input type="number" name="other_commercial_units" min="0"
+                style="width: 60px;">
+            <br><br>
+
+            <label>Is there a basement?</label><br>
+            <input type="radio" name="basement" value="No" required> No<br>
+            <input type="radio" name="basement" value="Yes, unfinished space only"> Yes, unfinished space only<br>
+            <input type="radio" name="basement" value="Yes, finished living space"> Yes, finished living space
+        </fieldset>
+
+        <fieldset>
+            <legend>7. NONRESIDENTIAL RENTAL ACTIVITY</legend>
+            <p><strong>THIS PART MUST BE COMPLETED.</strong></p>
+            <p>Was any portion of the property rented or offered for rent for any nonresidential use (for example,
+                commercial, retail or office use) in 2024?</p>
+
+            <input type="radio" name="nonres_rental" value="No" required> No<br>
+            <input type="radio" name="nonres_rental" value="Yes"> Yes
+            <br><br>
+
+            <p><strong>NEW:</strong> IF YES, YOU MUST FILE TC201 (or TC203 for a condo board of managers).</p>
+        </fieldset>
+
+        <fieldset>
+            <legend>8. SALE, CONSTRUCTION, DEMOLITION OR REFINANCING</legend>
+            <p><strong>COMPLETE ALL ITEMS. Attach extra pages if needed.</strong></p>
+
+            <!-- a) Purchase after Jan 5, 2023 -->
+            <p>a) Did the current owner buy this property after January 5, 2023?</p>
+            <input type="radio" name="purchased_after_2023" value="No" required> NO<br>
+            <input type="radio" name="purchased_after_2023" value="Yes"> YES
+            <br>
+            <label>
+                If YES: Seller’s Name:
+                <input type="text" name="seller_name" style="width: 250px;">
+            </label>
+            <label>
+                Closing Date:
+                <input type="date" name="closing_date">
+            </label>
+            <label>
+                Price: $
+                <input type="text" name="purchase_price" style="width: 120px;">
+            </label>
+            <br><br>
+
+            <!-- b) Contract to sell -->
+            <p>b) Has the current owner of this property signed a contract to sell it?</p>
+            <input type="radio" name="signed_contract" value="No" required> NO<br>
+            <input type="radio" name="signed_contract" value="Yes"> YES
+            <br>
+            <label>
+                If YES: Buyer’s Name:
+                <input type="text" name="buyer_name" style="width: 250px;">
+            </label>
+            <label>
+                Contract Date:
+                <input type="date" name="contract_date">
+            </label>
+            <label>
+                Price: $
+                <input type="text" name="sale_price" style="width: 120px;">
+            </label>
+            <br><br>
+
+            <p>c) Is the property being offered for sale now?</p>
+            <input type="radio" name="offered_for_sale" value="No" required> NO<br>
+            <input type="radio" name="offered_for_sale" value="Yes"> YES
+            <br>
+            <label>
+                If YES, report the details of offering, including asking price:
+                <input type="text" name="offering_details" style="width: 400px;">
+            </label>
+            <br><br>
+
+            <p>d) Since January 5, 2023 has the property been refinanced?</p>
+            <input type="radio" name="refinanced" value="No" required> NO<br>
+            <input type="radio" name="refinanced" value="Yes"> YES
+            <br>
+            <p>If YES, attach documents showing what the property was appraised at when it was refinanced.</p>
+            <br>
+
+            <p>e) Since January 5, 2023 has there been any construction, demolition or major alteration work or have
+                plans for demolition or a new building been filed with the Buildings Dept.?</p>
+            <input type="radio" name="construction_work" value="No" required> NO<br>
+            <input type="radio" name="construction_work" value="Yes"> YES
+            <br>
+            <label>
+                If YES: (1) what work was done?
+                <input type="text" name="work_done" style="width: 400px;">
+            </label>
+            <br>
+            <label>
+                (2) Date the work started:
+                <input type="date" name="work_start_date">
+            </label>
+            <label>
+                Date the work was, or will be, completed:
+                <input type="date" name="work_end_date">
+            </label>
+            <br>
+            <label>
+                (3) The total direct and indirect cost: $
+                <input type="text" name="work_cost" style="width: 150px;">
+            </label>
+        </fieldset>
+
+        <fieldset>
+            <legend>9. INFORMATION IN SUPPORT</legend>
+            <p><strong>Note:</strong> You must complete this part if you checked “Review on Papers” in Part 5.</p>
+
+            <label>
+                <input type="checkbox" name="sales_proof_attached" value="1">
+                Check here if sales or other proof of market value is provided on attached sheets.
+            </label>
+            <p>If you are requesting an in-person hearing, you may provide this information at the hearing. See
+                instructions for information on how to find comparable sales information or other evidence of market
+                value.</p>
+
+            <table border="1" cellpadding="5" cellspacing="0">
+                <thead>
+                    <tr>
+                        <th>Sale</th>
+                        <th>Sale 1</th>
+                        <th>Sale 2</th>
+                        <th>Sale 3</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Sale Date</td>
+                        <td><input type="date" name="sale1_date"></td>
+                        <td><input type="date" name="sale2_date"></td>
+                        <td><input type="date" name="sale3_date"></td>
+                    </tr>
+                    <tr>
+                        <td>Sales Price</td>
+                        <td><input type="text" name="sale1_price" style="width: 120px;"></td>
+                        <td><input type="text" name="sale2_price" style="width: 120px;"></td>
+                        <td><input type="text" name="sale3_price" style="width: 120px;"></td>
+                    </tr>
+                    <tr>
+                        <td>Address</td>
+                        <td><input type="text" name="sale1_address" style="width: 200px;"></td>
+                        <td><input type="text" name="sale2_address" style="width: 200px;"></td>
+                        <td><input type="text" name="sale3_address" style="width: 200px;"></td>
+                    </tr>
+                    <tr>
+                        <td>Block/Lot</td>
+                        <td><input type="text" name="sale1_blocklot" style="width: 100px;"></td>
+                        <td><input type="text" name="sale2_blocklot" style="width: 100px;"></td>
+                        <td><input type="text" name="sale3_blocklot" style="width: 100px;"></td>
+                    </tr>
+                    <tr>
+                        <td>Total Dwelling Units</td>
+                        <td><input type="number" name="sale1_units" min="0" style="width: 80px;"></td>
+                        <td><input type="number" name="sale2_units" min="0" style="width: 80px;"></td>
+                        <td><input type="number" name="sale3_units" min="0" style="width: 80px;"></td>
+                    </tr>
+                </tbody>
+            </table>
+        </fieldset>
+
+        <fieldset>
+            <legend>10. SIGNATURE AND CERTIFICATION</legend>
+            <p><strong>BOROUGH / BLOCK / LOT</strong></p>
+
+            <label>
+                a) Print clearly name of person signing:
+                <input type="text" name="signer_name" style="width: 400px;" required>
+            </label>
+            <br><br>
+
+            <p>b) The person signing is (check one box only):</p>
+            <input type="radio" name="signer_type" value="Applicant" required> The Applicant (check this box only if
+            Applicant is an individual)<br>
+            <input type="radio" name="signer_type" value="Fiduciary"> Fiduciary. Specify relationship:
+            <input type="text" name="fiduciary_relationship" style="width: 200px;">
+            (If signing as fiduciary for a corporation, partnership or LLC, enter name of entity:
+            <input type="text" name="fiduciary_entity" style="width: 200px;">)<br>
+            <input type="radio" name="signer_type" value="Corporate Officer"> An officer of a corporate Applicant.
+            Title:
+            <input type="text" name="corporate_officer_title" style="width: 200px;"><br>
+            <input type="radio" name="signer_type" value="Condo Officer"> An officer of the condominium board of
+            managers. Title:
+            <input type="text" name="condo_officer_title" style="width: 200px;"><br>
+            <input type="radio" name="signer_type" value="General Partner"> General partner of partnership Applicant<br>
+            <input type="radio" name="signer_type" value="LLC Officer"> Member or manager of, or individual officer of,
+            LLC Applicant. Title:
+            <input type="text" name="llc_officer_title" style="width: 200px;"><br>
+            <input type="radio" name="signer_type" value="Attorney/Agent"> An attorney, employee, property manager or
+            other agent for the Applicant
+            (If you checked this box, a notarized Power of Attorney AND Form TC244 must be attached.)<br><br>
+
+            <p><strong>CERTIFICATION</strong></p>
+            <p>I have read this entire application before signing, including all relevant instructions. I am personally
+                responsible for the accuracy of the information provided and certify that all information is true and
+                correct to the best of my knowledge and belief. I understand that false statements are subject to penal
+                provisions.</p>
+
+            <label>
+                Signature:
+                <input type="text" name="signature" style="width: 300px;" required>
+            </label>
+            <br><br>
+            <label>
+                Date:
+                <input type="date" name="signature_date" required>
+            </label>
+        </fieldset>
+
+        <br>
+        <button type="button" id="saveForm">Save Form Data</button>
+        <button type="button" id="importForm">Import Form Data</button>
+        <input type="file" id="importFile" accept=".json" style="display:none;">
+    </form>
+
+    <script>
+        document.getElementById('saveForm').addEventListener('click', function () {
+            const form = document.querySelector('form');
+            const data = {};
+
+            form.querySelectorAll('input, select, textarea').forEach(input => {
+                if (input.type === 'checkbox') {
+                    data[input.name] = input.checked;
+                } else if (input.type === 'radio') {
+                    if (input.checked) data[input.name] = input.value;
+                } else {
+                    data[input.name] = input.value;
+                }
+            });
+
+            const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'tc108_form_data.json';
+            a.click();
+            URL.revokeObjectURL(url);
+        });
+
+        document.getElementById('importForm').addEventListener('click', () => {
+            document.getElementById('importFile').click();
+        });
+
+        document.getElementById('importFile').addEventListener('change', (event) => {
+            const file = event.target.files[0];
+            if (!file) return;
+
+            const reader = new FileReader();
+            reader.onload = function (e) {
+                const data = JSON.parse(e.target.result);
+                const form = document.querySelector('form');
+
+                form.querySelectorAll('input, select, textarea').forEach(input => {
+                    if (data[input.name] !== undefined) {
+                        if (input.type === 'checkbox') {
+                            input.checked = data[input.name];
+                        } else if (input.type === 'radio') {
+                            input.checked = input.value === data[input.name];
+                        } else {
+                            input.value = data[input.name];
+                        }
+                    }
+                });
+            };
+            reader.readAsText(file);
+        });
+    </script>
+
+</body>
+
+</html>
